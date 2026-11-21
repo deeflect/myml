@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0A0A0B" />
+
+    <title>MyML — Run &amp; Sculpt Local LLMs in Your Browser (WebGPU)</title>
+    <meta
+      name="description"
+      content="Run real GGUF models like Qwen3, Llama 3.2, and SmolLM3 directly on your GPU via WebGPU. Steer thoughts live, inspect layers, fork words, prune weights, and train LoRAs—100% private."
+    />
+    <meta
+      name="keywords"
+      content="WebGPU LLM, browser LLM, GGUF WebGPU, mechanistic interpretability, activation steering, logit lens, weight abliteration, in-browser LoRA, Qwen3 WebGPU, Llama 3.2 browser, local AI sandbox, MyML"
+    />
+    <meta name="author" content="Deeflect" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://myml.deeflect.com/" />
+    <link rel="alternate" type="text/plain" href="https://myml.deeflect.com/llms.txt" title="LLMs.txt" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://myml.deeflect.com/" />
+    <meta property="og:site_name" content="MyML" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="MyML — Run a model with the hood open" />
+    <meta
+      property="og:description"
+      content="Run real GGUF models directly on your GPU in the browser via WebGPU. Steer live thoughts, inspect every layer, fork words, edit weights, and train LoRAs—100% local."
+    />
+    <meta property="og:image" content="https://myml.deeflect.com/og.png" />
+    <meta property="og:image:secure_url" content="https://myml.deeflect.com/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="MyML — Browser WebGPU neural surgery workbench showing live behavior dials, token forking, and layer-by-layer logit lens."
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://myml.deeflect.com/" />
+    <meta name="twitter:title" content="MyML — Run a model with the hood open" />
+    <meta
+      name="twitter:description"
+      content="Run real GGUF models on your GPU in the browser via WebGPU. Steer thoughts live, inspect layers, fork words, prune weights, and train LoRAs—zero servers."
+    />
+    <meta name="twitter:image" content="https://myml.deeflect.com/og.png" />
+    <meta
+      name="twitter:image:alt"
+      content="MyML — Browser WebGPU neural surgery workbench."
+    />
+
+    <!-- Icons & Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Doto:wght@400;500;600&family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (SEO + GEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://myml.deeflect.com/#website",
+            "url": "https://myml.deeflect.com/",
+            "name": "MyML",
+            "description": "100% in-browser WebGPU GGUF neural surgery and mechanistic interpretability workbench.",
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://myml.deeflect.com/#app",
+            "name": "MyML",
+            "url": "https://myml.deeflect.com/",
+            "codeRepository": "https://github.com/deeflect/myml",
+            "license": "https://opensource.org/licenses/MIT",
+            "image": "https://myml.deeflect.com/og.png",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "Machine Learning & Mechanistic Interpretability",
+            "operatingSystem": "Web Browser (WebGPU)",
+            "browserRequirements": "Requires WebGPU-capable browser (Chrome, Edge, Safari Technology Preview, or Arc).",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Organization",
+              "name": "Deeflect",
+              "url": "https://deeflect.com"
+            },
+            "description": "Run real GGUF language models (Qwen3, Llama 3.2, SmolLM3, or any compatible Hugging Face GGUF) locally on your GPU via WebGPU. Steer residual streams live, inspect Logit Lens and Direct Logit Attribution, fork tokens, run conditional CAST dials, blend traits on a 2D XY pad, prune weights, and train LoRAs in-browser.",
+            "featureList": [
+              "Pure TypeScript + WGSL WebGPU GGUF inference engine (Qwen3, Llama 3.2, SmolLM3, Qwen2)",
+              "Hugging Face GGUF search, repo inspector, URL loader, and local .gguf support",
+              "Live CAA activation steering dials, conditional CAST triggers, and permanent weight abliteration",
+              "Token Multiverse click-to-fork with top-5 probability inspection",
+              "3-column Dial Spectrum Sweep and Live Mood Stethoscope passive meters",
+              "2D XY Personality Pad with SLERP/Linear blending and TIES/DARE LoRA merging",
+              "Logit Lens, Direct Logit Attribution, layer skip/loop, and attention head muting",
+              "In-browser Rank-4 LoRA training with AdamW and .safetensors export",
+              "Wanda weight pruning, 8/4/3/2/1-bit weight degradation, and Activation Transplant",
+              "Entropix sampling, Word Ban/Magnet logit bias, RoPE time-warp, and Thought fever",
+              "69-topic ELI5 Learn library with inline tooltips on every control"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://myml.deeflect.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is MyML?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "MyML is a free, 100% in-browser WebGPU language model engine and mechanistic interpretability workbench. It loads real GGUF weights directly onto your GPU so you can chat, steer behavior dials live, inspect every transformer layer, fork individual words, edit or prune weights, and train LoRA adapters without any server."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does MyML send my prompts or models to a server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Model weights download directly from Hugging Face (or open from your local disk), cache inside your browser's Origin Private File System (OPFS), and execute locally on your GPU via WebGPU. Prompts, generations, and edits never leave your device."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which GGUF models work in MyML?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "MyML ships with curated presets for Qwen3 0.6B, Llama 3.2 1B Instruct, Qwen3 1.7B, and SmolLM3 3B, and lets you search or paste any compatible Hugging Face GGUF repo or local .gguf file using Qwen3, Llama, SmolLM3, or Qwen2 architectures in Q4_K_M, Q5_K_M, Q6_K, Q8_0, Q4_0, F16, or BF16."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What edits can I make to a running LLM in MyML?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can steer residual-stream dials live, gate dials conditionally (CAST), blend up to four traits on a 2D XY pad, bake steering into weights (abliteration), skip or loop layers, mute attention heads, search and scale MLP concept neurons, transplant activations across prompts, bit-crush or Wanda-prune weights, warp RoPE positions, inject residual noise, ban or boost words via logit bias, and train/fuse Rank-4 LoRA adapters."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need an account or API key to use MyML?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No account, login, or API key is required. Open https://myml.deeflect.com/ in a WebGPU-enabled browser, pick a model, and start inspecting and sculpting immediately."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main style="max-width:720px;margin:48px auto;padding:0 24px;font-family:system-ui,sans-serif;color:#f2f2f3;background:#0a0a0b;">
+        <h1>MyML — Run a model with the hood open</h1>
+        <p>
+          MyML runs real GGUF language models (Qwen3 0.6B, Llama 3.2 1B Instruct, Qwen3 1.7B, SmolLM3 3B, or any compatible Hugging Face GGUF) directly on your GPU in the browser using WebGPU—100% locally with zero servers.
+        </p>
+        <h2>What you can do in MyML</h2>
+        <ul>
+          <li>Steer live behavior dials, conditional CAST triggers, and 3-column Dial Spectrum Sweeps.</li>
+          <li>Click any generated word to fork the reply from its top 5 runner-up probabilities.</li>
+          <li>Inspect every layer with Logit Lens, Direct Logit Attribution, layer skip/loop, and head muting.</li>
+          <li>Run mechanistic interpretability tools: Concept Neurons, SVD Weight Axes, Word Math, Activation Transplant, Wanda Pruning, 2D XY Blending, SAE Feature Clamping, Entropix Sampling, Word Ban/Magnet, and in-browser Rank-4 LoRA training.</li>
+          <li>Learn every lever in plain English via 69 ELI5 topics and inline tooltips.</li>
+        </ul>
+        <p>Enable JavaScript in a WebGPU-capable browser to launch MyML, or read <a href="/llms.txt" style="color:#f2f2f3;">/llms.txt</a> for the full machine-readable overview.</p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

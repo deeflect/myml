@@ -1,0 +1,52 @@
+{
+  "name": "myml",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "100% in-browser WebGPU GGUF inference engine, activation steering studio, and mechanistic interpretability workbench.",
+  "license": "MIT",
+  "author": "Deeflect",
+  "homepage": "https://myml.deeflect.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/deeflect/myml.git"
+  },
+  "bugs": {
+    "url": "https://github.com/deeflect/myml/issues"
+  },
+  "keywords": [
+    "webgpu",
+    "llm",
+    "gguf",
+    "mechanistic-interpretability",
+    "activation-steering",
+    "logit-lens",
+    "lora",
+    "wgsl",
+    "local-ai",
+    "abliteration",
+    "qwen3",
+    "llama"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "@webgpu/types": "^0.1.60",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}
