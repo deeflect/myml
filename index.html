@@ -170,6 +170,33 @@
         ]
       }
     </script>
+
+    <!-- Analytics -->
+    <script
+      defer
+      src="https://tail.deeflect.com/script.js"
+      data-website-id="d422f6fe-e0d2-4ac1-b7fd-b72a0e55b3bf"
+      data-domains="myml.deeflect.com"
+    ></script>
+    <script>
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || !window.umami || a.closest('[data-umami-event]')) return;
+        var u;
+        try {
+          u = new URL(a.href, location.href);
+        } catch (_) {
+          return;
+        }
+        if (u.protocol === 'mailto:') return window.umami.track('contact', { method: 'email' });
+        if (
+          /\.(dmg|zip|pkg|exe|msi|appimage|deb|rpm|gz)$/i.test(u.pathname) ||
+          u.pathname.indexOf('/releases/download/') !== -1
+        )
+          return window.umami.track('download', { file: u.pathname.split('/').pop() });
+        if (u.host && u.host !== location.host) window.umami.track('outbound', { host: u.host });
+      });
+    </script>
   </head>
   <body>
     <div id="root"></div>

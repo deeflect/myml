@@ -238,6 +238,8 @@ export function OnboardingView({
               type="button"
               className="pill-btn-36-outline"
               onClick={onOpenLearn}
+              data-umami-event="cta"
+              data-umami-event-label="open_learn"
             >
               <BookOpen size={14} strokeWidth={1.5} />
               <span>Browse Learn guide</span>
@@ -504,6 +506,8 @@ export function OnboardingView({
             type="button"
             className="primary-red-pill onb-desktop-cta"
             onClick={() => startLoad(pickedPreset)}
+            data-umami-event="cta"
+            data-umami-event-label="load_model"
           >
             <Download size={15} strokeWidth={1.5} />
             <span>{ctaLabel}</span>
@@ -565,6 +569,8 @@ export function OnboardingView({
           type="button"
           className="onb-local-btn"
           onClick={() => fileRef.current?.click()}
+          data-umami-event="cta"
+          data-umami-event-label="local_gguf"
         >
           <span className="onb-local-left">
             <Upload size={15} strokeWidth={1.5} color="var(--text-muted)" />
@@ -599,6 +605,8 @@ export function OnboardingView({
           type="button"
           className="onb-learn-btn"
           onClick={onOpenLearn}
+          data-umami-event="cta"
+          data-umami-event-label="open_learn"
         >
           <BookOpen size={14} strokeWidth={1.5} color="var(--text-muted)" />
           <span>Learn</span>
@@ -776,6 +784,8 @@ export function OnboardingView({
                   type="button"
                   className="primary-red-pill"
                   onClick={() => startLoad(pickedPreset)}
+                  data-umami-event="cta"
+                  data-umami-event-label="load_model"
                 >
                   <Download size={15} strokeWidth={1.5} />
                   <span>{ctaLabel}</span>

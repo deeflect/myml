@@ -127,6 +127,8 @@ export function TopBar({
           className="export-pill"
           onClick={onOpenExport}
           disabled={!isModelReady}
+          data-umami-event="cta"
+          data-umami-event-label="open_save"
         >
           <Download size={15} color="#F2F2F3" strokeWidth={1.5} />
           <span>Save</span>
