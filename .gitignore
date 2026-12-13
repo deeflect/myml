@@ -43,6 +43,11 @@ target/
 .vercel
 # internal design exports & agent session logs
 design/
+video/
 HANDOFF.md
 LEDGER.md
 DECISION.md
+# stray screenshot dumps in the repo root (real screenshots live in docs/screenshots/ and public/)
+/*.png
+/*.jpg
+/*.jpeg

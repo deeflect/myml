@@ -128,11 +128,13 @@ MyML's pure TypeScript + WGSL engine supports **Qwen3** (QK-norm), **Llama 3.x**
 
 | Curated Preset | Architecture | Quant | Size | Highlights |
 |---|---|---|---:|---|
-| **Qwen3 0.6B** *(Fastest)* | `qwen3` (QK-norm) | `Q4_K_M` | ~378 MB | Fast starter model (~85–105 t/s on Apple Silicon WebGPU), `<think>` toggle |
+| **Qwen3 0.6B** *(Fastest)* | `qwen3` (QK-norm) | `Q4_K_M` | ~378 MB | Fast starter model (64 to 87 t/s logged on Apple Silicon WebGPU), `<think>` toggle |
 | **Llama 3.2 1B Instruct** | `llama` | `Q4_K_M` | ~770 MB | Crisp general instruction following |
 | **Qwen3 1.7B** | `qwen3` (QK-norm) | `Q4_K_M` | ~1.03 GB | Stronger reasoning & `<think>` trace |
 | **SmolLM3 3B** | `smollm3` (NoPE) | `Q4_K_M` | ~1.78 GB | Hybrid NoPE every 4th layer + `<think>` trace |
 | **Any Hugging Face GGUF** | `qwen3` / `llama` / `smollm3` / `qwen2` | Supported quants | Any (VRAM-bound) | Paste `owner/repo`, HF URL, direct `.gguf` link, search HF inline, or open from local disk |
+
+Sizes are download sizes. At load, quantized matrices are repacked into aligned 8-bit blocks (32 int8 weights plus one f32 scale, see `src/engine/dequant.ts`), so a `Q4_K_M` model takes close to twice its file size in GPU memory, about the same as a `Q8_0` model.
 
 ---
 
@@ -215,7 +217,7 @@ No. Model weights download directly from Hugging Face (or open from your local d
 <details>
 <summary><strong>Why WebGPU instead of WebAssembly or a Python backend?</strong></summary>
 
-WebGPU gives direct compute-shader access to your local GPU inside any modern browser tab with zero setup—fast enough for interactive 60–170+ tokens/sec inference, live activation steering, instant word forking, and in-browser LoRA training on a laptop.
+WebGPU gives direct compute-shader access to your local GPU inside any modern browser tab with zero setup. Qwen3 0.6B logged 64 to 87 tokens/sec on Apple Silicon, which is fast enough for interactive inference, live activation steering, instant word forking, and in-browser LoRA training on a laptop.
 </details>
 
 <details>
